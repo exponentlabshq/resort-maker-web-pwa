@@ -15,8 +15,8 @@ function ConnectWallet() {
   }, [connected, navigate]);
 
   return (
-    <div className="flex-1 bg-background-0 overflow-y-auto flex flex-col">
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12">
+    <div className="flex-1 bg-background-0 flex flex-col">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-12">
         {/* Header */}
         <div className="text-center mb-12">
           <div className="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -30,16 +30,6 @@ function ConnectWallet() {
 
         {/* Features Grid */}
         <div className="w-full max-w-md mb-8 grid grid-cols-1 gap-4">
-          <div className="bg-background-100 border border-background-300 rounded-2xl p-5 flex items-start gap-4">
-            <div className="w-12 h-12 bg-success-100 rounded-full flex items-center justify-center flex-shrink-0">
-              <Shield className="w-6 h-6 text-success-600" />
-            </div>
-            <div>
-              <h3 className="text-typography-950 font-semibold mb-1">Secure & Safe</h3>
-              <p className="text-typography-600 text-sm">Your keys, your crypto. We never have access to your funds.</p>
-            </div>
-          </div>
-
           <div className="bg-background-100 border border-background-300 rounded-2xl p-5 flex items-start gap-4">
             <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
               <Coins className="w-6 h-6 text-primary-600" />

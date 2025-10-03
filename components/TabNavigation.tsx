@@ -53,7 +53,7 @@ function TabNavigation() {
   }, [isAdmin]);
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-background-0 border-t border-background-300 z-50">
+    <div className="fixed bottom-0 left-0 right-0 bg-background-0/60 backdrop-blur-xl border-t border-background-300/50 z-50 shadow-[0_-2px_20px_rgba(0,0,0,0.1)]">
       <div className="max-w-lg mx-auto flex">
         {tabItems.map((route, index) => {
           const Icon = route.icon;
@@ -62,13 +62,22 @@ function TabNavigation() {
             <Link
               key={index}
               to={route.path}
-              className="flex-1 flex flex-col items-center justify-center py-4 gap-1.5 hover:bg-background-50 transition-colors"
+              className="flex-1 flex flex-col items-center justify-center py-4 gap-1.5 hover:bg-background-50/50 transition-all duration-300 relative group"
             >
+              {isActive && (
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary-500 rounded-full animate-[slideDown_0.3s_ease-out]" />
+              )}
               <Icon
-                className={`w-6 h-6 text-background-900 ${isActive ? "" : "opacity-55"}`}
+                className={`w-6 h-6 text-background-900 transition-all duration-300 ${
+                  isActive ? "scale-110" : "opacity-55 group-hover:opacity-70 group-hover:scale-105"
+                }`}
                 strokeWidth={isActive ? 2.5 : 2}
               />
-              <span className={`text-xs leading-4 text-typography-900 tracking-wider ${isActive ? "" : "opacity-55"}`}>
+              <span
+                className={`text-xs leading-4 text-typography-900 tracking-wider transition-all duration-300 ${
+                  isActive ? "font-semibold" : "opacity-55 group-hover:opacity-70"
+                }`}
+              >
                 {route.label}
               </span>
             </Link>

@@ -66,10 +66,10 @@ function Onboarding() {
   }
 
   return (
-    <div className="flex-1 bg-background-0 overflow-hidden flex flex-col">
-      {/* Slides Container */}
+    <div className="fixed inset-0 bg-background-0 overflow-hidden touch-none" style={{ height: "100dvh" }}>
+      {/* Slides Container with bottom padding for controls */}
       <div
-        className="flex-1 relative overflow-hidden"
+        className="absolute inset-0 pb-24"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -79,8 +79,8 @@ function Onboarding() {
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
           {slides.map((slide, index) => (
-            <div key={index} className="w-full flex-shrink-0 flex flex-col gap-12 pt-10 justify-center px-5">
-              <div className="w-full flex-1 flex justify-center items-center max-h-[60vh] pointer-events-none">
+            <div key={index} className="w-full flex-shrink-0 flex flex-col gap-6 pt-8 px-5 justify-center items-center">
+              <div className="w-full flex justify-center items-center h-[40vh] md:h-[50vh] pointer-events-none">
                 <img
                   src={slide.image}
                   className="h-full w-full object-contain select-none"
@@ -89,9 +89,11 @@ function Onboarding() {
                 />
               </div>
 
-              <div className="flex flex-col gap-2 pointer-events-none select-none">
-                <h2 className="text-typography-900 text-3xl leading-9 font-semibold">{slide.title}</h2>
-                <p className="text-typography-600 text-lg leading-7">{slide.subtitle}</p>
+              <div className="flex flex-col gap-2 pointer-events-none select-none max-w-md">
+                <h2 className="text-typography-900 text-2xl md:text-3xl leading-8 md:leading-9 font-semibold">
+                  {slide.title}
+                </h2>
+                <p className="text-typography-600 text-base md:text-lg leading-6 md:leading-7">{slide.subtitle}</p>
               </div>
             </div>
           ))}
@@ -119,8 +121,8 @@ function Onboarding() {
         )}
       </div>
 
-      {/* Bottom Section */}
-      <div className="flex justify-between items-center w-full p-5">
+      {/* Bottom Section - Fixed at bottom */}
+      <div className="absolute bottom-0 left-0 right-0 flex justify-between items-center w-full p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-background-0 z-20">
         <div className="flex-1 flex items-center gap-2">
           {slides.map((_, index) => (
             <button

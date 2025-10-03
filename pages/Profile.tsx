@@ -47,18 +47,22 @@ function Profile() {
     <div className="flex-1 bg-background-0 overflow-y-auto">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="px-5 pt-12 pb-6 flex justify-between items-center">
-          <h1 className="text-[rgb(187,218,80)] text-5xl tracking-wide font-clash font-bold">Profile</h1>
-          <button
-            onClick={refetch}
-            disabled={loading}
-            className="p-2 rounded-lg hover:bg-background-200 transition-all"
-          >
-            <RefreshCw className={`text-primary-500 ${loading ? "animate-spin" : ""}`} size={20} />
-          </button>
+        <div className="px-6 pt-16 pb-8 relative">
+          <div className="flex justify-between items-center mb-8 animate-[fadeIn_0.5s_ease-out]">
+            <h1 className="text-[rgb(187,218,80)] text-5xl tracking-wide font-clash font-bold">Profile</h1>
+            <button
+              onClick={refetch}
+              disabled={loading}
+              className="p-2 rounded-lg bg-background-100 hover:bg-background-200 transition-all duration-300 border border-background-300 hover:scale-105 active:scale-95"
+            >
+              <RefreshCw
+                className={`w-5 h-5 text-typography-900 transition-transform ${loading ? "animate-spin" : ""}`}
+              />
+            </button>
+          </div>
         </div>
 
-        <div className="px-5 pb-8 flex flex-col gap-6">
+        <div className="px-6 pb-8 flex flex-col gap-6">
           {/* Wallet Info */}
           <div className="rounded-2xl p-6 flex flex-col gap-6 shadow-sm border border-background-200">
             {/* Profile Header */}

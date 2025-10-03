@@ -9,7 +9,7 @@ interface PropertyCardProps {
 
 function PropertyCard({ resort, resortId, onClick }: PropertyCardProps) {
   const fundedPercent = (resort.currentInvestment / resort.totalInvestmentNeeded) * 100;
-  const remainingNeeded = resort.totalInvestmentNeeded - resort.currentInvestment;
+  const remainingPool = resort.totalInvestmentNeeded - resort.currentInvestment;
 
   return (
     <button
@@ -56,7 +56,7 @@ function PropertyCard({ resort, resortId, onClick }: PropertyCardProps) {
           />
         </div>
         <div className="flex justify-between text-xs text-typography-500">
-          <span>{fundedPercent.toFixed(1)}% funded</span>
+          <span>{fundedPercent.toFixed(1)}% claimed</span>
           <span>
             {resort.currentInvestment.toLocaleString()} / {resort.totalInvestmentNeeded.toLocaleString()}
           </span>
@@ -65,14 +65,14 @@ function PropertyCard({ resort, resortId, onClick }: PropertyCardProps) {
         {/* Stats */}
         <div className="flex gap-4">
           <div className="flex-1 bg-background-200 rounded-xl p-3 flex flex-col items-center">
-            <span className="text-typography-600 text-xs">Minimum</span>
+            <span className="text-typography-600 text-xs">Minimum Stake</span>
             <span className="text-typography-950 font-semibold">{resort.minimumInvestment.toLocaleString()}</span>
           </div>
 
           <div className="flex-1 bg-background-200 rounded-xl p-3 flex flex-col items-center">
             <div className="flex items-center gap-1">
               <TrendingUp className="text-primary-500 w-3 h-3" />
-              <span className="text-typography-600 text-xs">Funded</span>
+              <span className="text-typography-600 text-xs">Claimed</span>
             </div>
             <span className="text-primary-500 font-semibold">{fundedPercent.toFixed(1)}%</span>
           </div>
@@ -80,9 +80,9 @@ function PropertyCard({ resort, resortId, onClick }: PropertyCardProps) {
           <div className="flex-1 bg-background-200 rounded-xl p-3 flex flex-col items-center">
             <div className="flex items-center gap-1">
               <Coins className="text-primary-500 w-3 h-3" />
-              <span className="text-typography-600 text-xs">Needed</span>
+              <span className="text-typography-600 text-xs">Pool Left</span>
             </div>
-            <span className="text-typography-950 font-semibold">{remainingNeeded.toLocaleString()}</span>
+            <span className="text-typography-950 font-semibold">{remainingPool.toLocaleString()}</span>
           </div>
         </div>
       </div>

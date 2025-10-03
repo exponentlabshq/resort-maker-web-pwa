@@ -119,7 +119,7 @@ export function ResortSection() {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Total Investment Needed*</label>
+              <label className="block text-sm font-medium mb-1">Total Investment Cap*</label>
               <Input
                 type="number"
                 value={formData.totalInvestment}
@@ -179,7 +179,7 @@ export function ResortSection() {
                   <p className="text-sm">{resort.description}</p>
 
                   <div className="flex justify-between text-sm">
-                    <span>Need: {resort.totalInvestmentNeeded} RESORT</span>
+                    <span>Market Cap: {resort.totalInvestmentNeeded} RESORT</span>
                     <span>Raised: {resort.currentInvestment} RESORT</span>
                   </div>
 

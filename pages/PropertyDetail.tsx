@@ -140,24 +140,37 @@ function PropertyDetail() {
   }
 
   const fundedPercent = (resort.currentInvestment / resort.totalInvestmentNeeded) * 100;
-  const remainingNeeded = resort.totalInvestmentNeeded - resort.currentInvestment;
+  const remainingPool = resort.totalInvestmentNeeded - resort.currentInvestment;
 
   return (
     <div className="flex-1 bg-background-0 overflow-y-auto pb-24">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="px-5 pt-6 pb-4 flex items-center gap-4">
-          <button onClick={() => navigate(-1)} className="p-2 hover:bg-background-100 rounded-full transition-colors">
-            <ArrowLeft className="text-typography-900" size={24} />
-          </button>
-          <h1 className="text-typography-950 text-xl font-semibold">Property Details</h1>
-          <button onClick={loadResort} className="ml-auto p-2 hover:bg-background-100 rounded-full transition-colors">
-            <RefreshCw className={`text-typography-900 w-5 h-5 ${loading ? "animate-spin" : ""}`} />
-          </button>
+        <div className="px-6 pt-16 pb-8 relative">
+          <div className="flex justify-between items-center mb-8 animate-[fadeIn_0.5s_ease-out]">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => navigate(-1)}
+                className="p-2 hover:bg-background-100 rounded-full transition-colors"
+              >
+                <ArrowLeft className="text-typography-900" size={24} />
+              </button>
+              <h1 className="text-[rgb(187,218,80)] text-5xl tracking-wide font-clash font-bold">Property Details</h1>
+            </div>
+            <button
+              onClick={loadResort}
+              disabled={loading}
+              className="p-2 rounded-lg bg-background-100 hover:bg-background-200 transition-all duration-300 border border-background-300 hover:scale-105 active:scale-95"
+            >
+              <RefreshCw
+                className={`w-5 h-5 text-typography-900 transition-transform ${loading ? "animate-spin" : ""}`}
+              />
+            </button>
+          </div>
         </div>
 
         {/* Image */}
-        <div className="px-5 mb-6">
+        <div className="px-6 mb-6">
           <img
             src={resort.imageUri || "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800"}
             alt={resort.name}
@@ -169,7 +182,7 @@ function PropertyDetail() {
         </div>
 
         {/* Property Info */}
-        <div className="px-5 mb-6">
+        <div className="px-6 mb-6">
           <h2 className="text-[rgb(187,218,80)] text-5xl tracking-wide font-clash font-bold mb-2">{resort.name}</h2>
           <div className="flex items-center gap-1 mb-4">
             <MapPin className="text-typography-600" size={16} />
@@ -187,17 +200,17 @@ function PropertyDetail() {
             </div>
             {fundedPercent >= 100 && (
               <div className="px-3 py-1 rounded-full text-sm font-semibold bg-primary-100 text-primary-700">
-                Fully Funded
+                Pool Full
               </div>
             )}
           </div>
 
           <p className="text-typography-700 leading-relaxed mb-6">{resort.description}</p>
 
-          {/* Funding Progress */}
+          {/* Pool Allocation */}
           <div className="mb-6">
             <div className="flex justify-between mb-2">
-              <span className="text-typography-600 text-sm">Funding Progress</span>
+              <span className="text-typography-600 text-sm">Pool Allocation</span>
               <span className="text-primary-500 text-sm font-semibold">{fundedPercent.toFixed(1)}%</span>
             </div>
             <div className="w-full bg-background-200 rounded-full h-3">
@@ -207,37 +220,37 @@ function PropertyDetail() {
               />
             </div>
             <div className="flex justify-between mt-2 text-xs text-typography-500">
-              <span>{resort.currentInvestment.toLocaleString()} RESORT raised</span>
-              <span>{resort.totalInvestmentNeeded.toLocaleString()} RESORT goal</span>
+              <span>{resort.currentInvestment.toLocaleString()} RESORT claimed</span>
+              <span>{resort.totalInvestmentNeeded.toLocaleString()} RESORT pool</span>
             </div>
           </div>
 
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-4 mb-6">
             <div className="bg-background-100 rounded-xl p-4">
-              <p className="text-typography-600 text-sm mb-1">Total Investment Needed</p>
+              <p className="text-typography-600 text-sm mb-1">Total Pool Size</p>
               <p className="text-typography-950 text-2xl font-bold">
                 {resort.totalInvestmentNeeded.toLocaleString()} RESORT
               </p>
             </div>
             <div className="bg-background-100 rounded-xl p-4">
-              <p className="text-typography-600 text-sm mb-1">Current Investment</p>
+              <p className="text-typography-600 text-sm mb-1">Already Claimed</p>
               <p className="text-primary-500 text-2xl font-bold">{resort.currentInvestment.toLocaleString()} RESORT</p>
             </div>
             <div className="bg-background-100 rounded-xl p-4">
-              <p className="text-typography-600 text-sm mb-1">Minimum Investment</p>
+              <p className="text-typography-600 text-sm mb-1">Minimum Stake</p>
               <p className="text-typography-950 text-2xl font-bold">{resort.minimumInvestment.toLocaleString()}</p>
             </div>
             <div className="bg-background-100 rounded-xl p-4">
-              <p className="text-typography-600 text-sm mb-1">Still Needed</p>
-              <p className="text-warning-600 text-2xl font-bold">{remainingNeeded.toLocaleString()}</p>
+              <p className="text-typography-600 text-sm mb-1">Pool Remaining</p>
+              <p className="text-warning-600 text-2xl font-bold">{remainingPool.toLocaleString()}</p>
             </div>
           </div>
 
           {/* Staking/Unstaking Section */}
           {!connected ? (
             <div className="bg-background-100 rounded-2xl p-6 text-center">
-              <h3 className="text-typography-950 text-lg font-semibold mb-4">Connect Wallet to Invest</h3>
+              <h3 className="text-typography-950 text-lg font-semibold mb-4">Connect Wallet to Stake</h3>
               <SimpleWalletSelector />
             </div>
           ) : (
@@ -266,7 +279,7 @@ function PropertyDetail() {
                   <Input
                     type="number"
                     min={userStake > 0 ? 0.01 : resort.minimumInvestment}
-                    max={remainingNeeded}
+                    max={remainingPool}
                     step="0.01"
                     value={stakeAmount}
                     onChange={(e) => setStakeAmount(e.target.value)}
@@ -275,7 +288,7 @@ function PropertyDetail() {
                   />
                   <p className="text-xs text-typography-500 mt-1">
                     {userStake === 0 ? `Minimum: ${resort.minimumInvestment} RESORT • ` : ""}
-                    Available to fund: {remainingNeeded.toLocaleString()} RESORT
+                    Pool available: {remainingPool.toLocaleString()} RESORT
                   </p>
                 </div>
 
@@ -321,7 +334,7 @@ function PropertyDetail() {
 
               {/* Unstake Section - only show if user has stake */}
               {userStake > 0 && (
-                <div className="bg-red-950 rounded-2xl p-6 border border-red-200">
+                <div className="bg-gray-800 rounded-2xl p-6 border border-gray-600">
                   <h3 className="text-typography-950 text-lg font-semibold mb-4">Unstake from this Property</h3>
 
                   <div className="mb-4">
