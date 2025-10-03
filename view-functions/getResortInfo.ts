@@ -4,6 +4,7 @@ import { MODULE_ADDRESS, NETWORK } from "@/constants";
 const aptos = new Aptos(new AptosConfig({ network: NETWORK as Network }));
 
 export interface ResortInfo {
+  id: number;
   name: string;
   location: string;
   description: string;
@@ -35,6 +36,7 @@ export const getResortInfo = async (resortId: number): Promise<ResortInfo | null
     ] = response;
 
     return {
+      id: resortId,
       name: name as string,
       location: location as string,
       description: description as string,

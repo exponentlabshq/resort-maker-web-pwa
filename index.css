@@ -4,74 +4,335 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    /* Primary Colors - Green (from mobile app) */
+    --color-primary-0: 240 253 244;
+    --color-primary-50: 220 252 231;
+    --color-primary-100: 187 247 208;
+    --color-primary-200: 134 239 172;
+    --color-primary-300: 74 222 128;
+    --color-primary-400: 34 197 94;
+    --color-primary-500: 22 163 74;
+    --color-primary-600: 21 128 61;
+    --color-primary-700: 22 101 52;
+    --color-primary-800: 22 78 42;
+    --color-primary-900: 20 83 45;
+    --color-primary-950: 5 46 22;
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    /* Secondary Colors - Yellow/Lime */
+    --color-secondary-0: 252 255 242;
+    --color-secondary-50: 241 248 220;
+    --color-secondary-100: 235 244 203;
+    --color-secondary-200: 228 240 185;
+    --color-secondary-300: 214 233 150;
+    --color-secondary-400: 201 225 115;
+    --color-secondary-500: 187 218 80;
+    --color-secondary-600: 150 175 64;
+    --color-secondary-700: 113 132 48;
+    --color-secondary-800: 75 88 32;
+    --color-secondary-900: 38 45 16;
+    --color-secondary-950: 1 2 0;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    /* Tertiary Colors - Blue */
+    --color-tertiary-0: 241 246 254;
+    --color-tertiary-50: 227 237 253;
+    --color-tertiary-100: 212 228 252;
+    --color-tertiary-200: 198 219 251;
+    --color-tertiary-300: 170 202 248;
+    --color-tertiary-400: 141 184 246;
+    --color-tertiary-500: 113 166 244;
+    --color-tertiary-600: 91 138 207;
+    --color-tertiary-700: 69 110 169;
+    --color-tertiary-800: 48 82 132;
+    --color-tertiary-900: 26 54 94;
+    --color-tertiary-950: 4 26 57;
 
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    /* Error Colors - Red */
+    --color-error-0: 254 233 233;
+    --color-error-50: 254 226 226;
+    --color-error-100: 254 202 202;
+    --color-error-200: 252 165 165;
+    --color-error-300: 248 113 113;
+    --color-error-400: 239 68 68;
+    --color-error-500: 230 53 53;
+    --color-error-600: 220 38 38;
+    --color-error-700: 185 28 28;
+    --color-error-800: 153 27 27;
+    --color-error-900: 127 29 29;
+    --color-error-950: 83 19 19;
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --secondary-text: 215, 16%, 47%;
+    /* Success Colors - Green */
+    --color-success-0: 228 255 244;
+    --color-success-50: 202 255 232;
+    --color-success-100: 162 241 192;
+    --color-success-200: 132 211 162;
+    --color-success-300: 102 181 132;
+    --color-success-400: 72 151 102;
+    --color-success-500: 52 131 82;
+    --color-success-600: 42 121 72;
+    --color-success-700: 32 111 62;
+    --color-success-800: 22 101 52;
+    --color-success-900: 20 83 45;
+    --color-success-950: 27 50 36;
 
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
+    /* Warning Colors - Orange */
+    --color-warning-0: 255 249 245;
+    --color-warning-50: 255 244 236;
+    --color-warning-100: 255 231 213;
+    --color-warning-200: 254 205 170;
+    --color-warning-300: 253 173 116;
+    --color-warning-400: 251 149 75;
+    --color-warning-500: 231 120 40;
+    --color-warning-600: 215 108 31;
+    --color-warning-700: 180 90 26;
+    --color-warning-800: 130 68 23;
+    --color-warning-900: 108 56 19;
+    --color-warning-950: 84 45 18;
 
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    /* Info Colors - Cyan */
+    --color-info-0: 236 248 254;
+    --color-info-50: 199 235 252;
+    --color-info-100: 162 221 250;
+    --color-info-200: 124 207 248;
+    --color-info-300: 87 194 246;
+    --color-info-400: 50 180 244;
+    --color-info-500: 13 166 242;
+    --color-info-600: 11 141 205;
+    --color-info-700: 9 115 168;
+    --color-info-800: 7 90 131;
+    --color-info-900: 5 64 93;
+    --color-info-950: 3 38 56;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    /* Typography Colors - Gray Scale */
+    --color-typography-0: 254 254 255;
+    --color-typography-50: 245 245 245;
+    --color-typography-100: 229 229 229;
+    --color-typography-200: 219 219 220;
+    --color-typography-300: 212 212 212;
+    --color-typography-400: 163 163 163;
+    --color-typography-500: 140 140 140;
+    --color-typography-600: 115 115 115;
+    --color-typography-700: 82 82 82;
+    --color-typography-800: 64 64 64;
+    --color-typography-900: 38 38 39;
+    --color-typography-950: 23 23 23;
 
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
+    /* Outline Colors */
+    --color-outline-0: 253 254 254;
+    --color-outline-50: 243 243 243;
+    --color-outline-100: 230 230 230;
+    --color-outline-200: 221 220 219;
+    --color-outline-300: 211 211 211;
+    --color-outline-400: 165 163 163;
+    --color-outline-500: 140 141 141;
+    --color-outline-600: 115 116 116;
+    --color-outline-700: 83 82 82;
+    --color-outline-800: 65 65 65;
+    --color-outline-900: 39 38 36;
+    --color-outline-950: 26 23 23;
 
-    --radius: 0.5rem;
+    /* Background Colors */
+    --color-background-0: 250 252 255;
+    --color-background-50: 244 247 250;
+    --color-background-100: 234 239 245;
+    --color-background-200: 223 230 241;
+    --color-background-300: 212 222 236;
+    --color-background-400: 184 205 236;
+    --color-background-500: 178 205 241;
+    --color-background-600: 126 151 184;
+    --color-background-700: 105 129 160;
+    --color-background-800: 83 106 137;
+    --color-background-900: 62 84 113;
+    --color-background-950: 40 62 90;
+
+    /* Background Special */
+    --color-background-error: 254 241 241;
+    --color-background-warning: 255 243 234;
+    --color-background-success: 237 252 242;
+    --color-background-muted: 247 248 247;
+    --color-background-info: 235 248 254;
+
+    /* Focus Ring Indicator */
+    --color-indicator-primary: 55 55 55;
+    --color-indicator-info: 83 153 236;
+    --color-indicator-error: 185 28 28;
+
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    /* Primary Colors - Green (Dark Mode) */
+    --color-primary-0: 5 46 22;
+    --color-primary-50: 20 83 45;
+    --color-primary-100: 22 78 42;
+    --color-primary-200: 22 101 52;
+    --color-primary-300: 21 128 61;
+    --color-primary-400: 22 163 74;
+    --color-primary-500: 34 197 94;
+    --color-primary-600: 74 222 128;
+    --color-primary-700: 134 239 172;
+    --color-primary-800: 187 247 208;
+    --color-primary-900: 220 252 231;
+    --color-primary-950: 240 253 244;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
+    /* Secondary Colors - Yellow/Lime (Dark Mode) */
+    --color-secondary-0: 1 2 0;
+    --color-secondary-50: 20 24 8;
+    --color-secondary-100: 38 45 16;
+    --color-secondary-200: 75 88 32;
+    --color-secondary-300: 113 132 48;
+    --color-secondary-400: 150 175 64;
+    --color-secondary-500: 187 218 80;
+    --color-secondary-600: 201 225 115;
+    --color-secondary-700: 214 233 150;
+    --color-secondary-800: 228 240 185;
+    --color-secondary-900: 241 248 220;
+    --color-secondary-950: 252 255 242;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    /* Tertiary Colors - Blue (Dark Mode) */
+    --color-tertiary-0: 4 26 57;
+    --color-tertiary-50: 15 40 76;
+    --color-tertiary-100: 26 54 94;
+    --color-tertiary-200: 48 82 132;
+    --color-tertiary-300: 69 110 169;
+    --color-tertiary-400: 91 138 207;
+    --color-tertiary-500: 113 166 244;
+    --color-tertiary-600: 141 184 246;
+    --color-tertiary-700: 170 202 248;
+    --color-tertiary-800: 198 219 251;
+    --color-tertiary-900: 227 237 253;
+    --color-tertiary-950: 241 246 254;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
+    /* Error Colors - Red (Dark Mode) */
+    --color-error-0: 83 19 19;
+    --color-error-50: 127 29 29;
+    --color-error-100: 153 27 27;
+    --color-error-200: 185 28 28;
+    --color-error-300: 220 38 38;
+    --color-error-400: 230 53 53;
+    --color-error-500: 239 68 68;
+    --color-error-600: 249 97 96;
+    --color-error-700: 229 91 90;
+    --color-error-800: 254 202 202;
+    --color-error-900: 254 226 226;
+    --color-error-950: 254 233 233;
 
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
+    /* Success Colors - Green (Dark Mode) */
+    --color-success-0: 27 50 36;
+    --color-success-50: 20 83 45;
+    --color-success-100: 22 101 52;
+    --color-success-200: 32 111 62;
+    --color-success-300: 42 121 72;
+    --color-success-400: 52 131 82;
+    --color-success-500: 72 151 102;
+    --color-success-600: 102 181 132;
+    --color-success-700: 132 211 162;
+    --color-success-800: 162 241 192;
+    --color-success-900: 202 255 232;
+    --color-success-950: 228 255 244;
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    /* Warning Colors - Orange (Dark Mode) */
+    --color-warning-0: 84 45 18;
+    --color-warning-50: 108 56 19;
+    --color-warning-100: 130 68 23;
+    --color-warning-200: 180 90 26;
+    --color-warning-300: 215 108 31;
+    --color-warning-400: 231 120 40;
+    --color-warning-500: 251 149 75;
+    --color-warning-600: 253 173 116;
+    --color-warning-700: 254 205 170;
+    --color-warning-800: 255 231 213;
+    --color-warning-900: 255 244 237;
+    --color-warning-950: 255 249 245;
 
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
+    /* Info Colors - Cyan (Dark Mode) */
+    --color-info-0: 3 38 56;
+    --color-info-50: 5 64 93;
+    --color-info-100: 7 90 131;
+    --color-info-200: 9 115 168;
+    --color-info-300: 11 141 205;
+    --color-info-400: 13 166 242;
+    --color-info-500: 50 180 244;
+    --color-info-600: 87 194 246;
+    --color-info-700: 124 207 248;
+    --color-info-800: 162 221 250;
+    --color-info-900: 199 235 252;
+    --color-info-950: 236 248 254;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    /* Typography Colors - Gray Scale (Dark Mode) */
+    --color-typography-0: 23 23 23;
+    --color-typography-50: 38 38 39;
+    --color-typography-100: 64 64 64;
+    --color-typography-200: 82 82 82;
+    --color-typography-300: 115 115 115;
+    --color-typography-400: 140 140 140;
+    --color-typography-500: 163 163 163;
+    --color-typography-600: 212 212 212;
+    --color-typography-700: 219 219 220;
+    --color-typography-800: 229 229 229;
+    --color-typography-900: 245 245 245;
+    --color-typography-950: 254 254 255;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    /* Outline Colors (Dark Mode) */
+    --color-outline-0: 26 23 23;
+    --color-outline-50: 39 38 36;
+    --color-outline-100: 65 65 65;
+    --color-outline-200: 83 82 82;
+    --color-outline-300: 115 116 116;
+    --color-outline-400: 140 141 141;
+    --color-outline-500: 165 163 163;
+    --color-outline-600: 211 211 211;
+    --color-outline-700: 221 220 219;
+    --color-outline-800: 230 230 230;
+    --color-outline-900: 243 243 243;
+    --color-outline-950: 253 254 254;
+
+    /* Background Colors (Dark Mode) */
+    --color-background-0: 25 25 28;
+    --color-background-50: 3 5 7;
+    --color-background-100: 6 10 14;
+    --color-background-200: 9 14 22;
+    --color-background-300: 12 19 29;
+    --color-background-400: 15 24 36;
+    --color-background-500: 29 45 66;
+    --color-background-600: 27 46 68;
+    --color-background-700: 48 74 110;
+    --color-background-800: 56 87 131;
+    --color-background-900: 69 105 152;
+    --color-background-950: 77 119 175;
+
+    /* Background Special (Dark Mode) */
+    --color-background-error: 66 43 43;
+    --color-background-warning: 65 47 35;
+    --color-background-success: 28 43 33;
+    --color-background-muted: 51 51 51;
+    --color-background-info: 26 40 46;
+
+    /* Focus Ring Indicator (Dark Mode) */
+    --color-indicator-primary: 247 247 247;
+    --color-indicator-info: 54 95 241;
+    --color-indicator-error: 232 70 69;
   }
-}
 
-@layer base {
   * {
-    @apply border-border;
+    @apply border-outline-300;
   }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background-0 text-typography-950;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      "Roboto",
+      "Oxygen",
+      "Ubuntu",
+      "Cantarell",
+      "Fira Sans",
+      "Droid Sans",
+      "Helvetica Neue",
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }

@@ -1,11 +1,11 @@
 export const NETWORK = import.meta.env.VITE_APP_NETWORK ?? "testnet";
 export const MODULE_ADDRESS =
-  import.meta.env.VITE_MODULE_ADDRESS ?? "0x19525d9c69208c98fe37bb48871c0f23ef75d1794335c0d4a28a7603e18ab470";
+  import.meta.env.VITE_MODULE_ADDRESS ?? "0x6c8ecc10405f34487dafa764599067f8873860234e271564af3864f6ae611f22";
 export const CREATOR_ADDRESS = import.meta.env.VITE_FA_CREATOR_ADDRESS;
 export const RESORT_TOKEN_ADDRESS =
-  import.meta.env.VITE_RESORT_TOKEN_ADDRESS ?? "0x77380c8908c1f569bd361bba0327448533657f49740f784491f0f3f185b7e6e2";
+  import.meta.env.VITE_RESORT_TOKEN_ADDRESS ?? "0xefc04113ce5f070ed80575d2c96741698f7c4a7233636d4abc8cc8f38baa7722";
 export const TIME_TOKEN_ADDRESS =
-  import.meta.env.VITE_TIME_TOKEN_ADDRESS ?? "0xe4ca01a0f1e5dbed70d17e85a99b68ee35c22eb8b391a0b61f37803b9c044a2f";
+  import.meta.env.VITE_TIME_TOKEN_ADDRESS ?? "0xb563752c50e780430077905611cdb220390c99b2caba295fcd31cf08f7f5855";
 export const IS_DEV = Boolean(import.meta.env.DEV);
 export const IS_PROD = Boolean(import.meta.env.PROD);
 export const APTOS_API_KEY = import.meta.env.VITE_APTOS_API_KEY;

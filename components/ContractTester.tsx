@@ -12,9 +12,9 @@ export function ContractTester() {
   if (!connected || !account) {
     return (
       <div className="max-w-md mx-auto">
-        <div className="bg-white rounded-lg shadow p-6 text-center">
+        <div className="bg-black text-white rounded-lg shadow p-6 text-center">
           <h2 className="text-xl font-semibold mb-4">Connect Your Wallet</h2>
-          <p className="text-gray-600 mb-6">Connect your Aptos wallet to test the Resort Maker contracts</p>
+          <p className="text-gray-300 mb-6">Connect your Aptos wallet to test the Resort Maker contracts</p>
           <SimpleWalletSelector />
         </div>
       </div>
@@ -24,11 +24,11 @@ export function ContractTester() {
   return (
     <div className="max-w-4xl mx-auto">
       {/* Wallet Info */}
-      <div className="bg-white rounded-lg shadow p-4 mb-6">
+      <div className="bg-black text-white rounded-lg shadow p-4 mb-6">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-semibold">Connected Wallet</h3>
-            <p className="text-sm text-gray-600 font-mono">
+            <p className="text-sm text-gray-300 font-mono">
               {account.address.toString().slice(0, 10)}...{account.address.toString().slice(-8)}
             </p>
           </div>
@@ -47,7 +47,7 @@ export function ContractTester() {
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-              activeTab === tab.id ? "bg-blue-500 text-white" : "bg-white text-gray-700 hover:bg-gray-50"
+              activeTab === tab.id ? "bg-blue-500 text-white" : "bg-black text-white hover:bg-gray-800"
             }`}
           >
             {tab.label}

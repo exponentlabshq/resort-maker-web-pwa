@@ -1,21 +1,36 @@
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { WalletProvider } from "./components/WalletProvider";
+import TabNavigation from "./components/TabNavigation";
+import Properties from "./pages/Properties";
+import Wallet from "./pages/Wallet";
+import Grow from "./pages/Grow";
+import Profile from "./pages/Profile";
+import PropertyDetail from "./pages/PropertyDetail";
 import { ContractTester } from "./components/ContractTester";
 import "./index.css";
+import { useEffect } from "react";
 
 function App() {
+  useEffect(() => {
+    document.documentElement.classList.add("dark");
+  }, []);
   return (
-    <WalletProvider>
-      <div className="min-h-screen bg-gray-50">
-        <div className="container mx-auto px-4 py-8">
-          <header className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Resort Maker - Contract Tester</h1>
-            <p className="text-gray-600">Simple interface for testing Resort Maker smart contracts</p>
-          </header>
-
-          <ContractTester />
-        </div>
+    <Router>
+      <div className="min-h-screen bg-background-0 flex flex-col max-w-lg mx-auto">
+        <main className="flex-1 overflow-hidden">
+          <Routes>
+            <Route path="/" element={<Navigate to="/properties" replace />} />
+            <Route path="/properties" element={<Properties />} />
+            <Route path="/property/:id" element={<PropertyDetail />} />
+            <Route path="/wallet" element={<Wallet />} />
+            <Route path="/grow" element={<Grow />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/contract-tester" element={<ContractTester />} />
+          </Routes>
+        </main>
+        <TabNavigation />
       </div>
-    </WalletProvider>
+    </Router>
   );
 }
 

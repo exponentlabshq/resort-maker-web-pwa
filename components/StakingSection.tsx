@@ -55,7 +55,6 @@ export function StakingSection() {
 
     setLoading("setup");
     try {
-      // Set RESORT token
       const resortTx = {
         data: {
           function: `${MODULE_ADDRESS}::resort_staking::set_resort_token`,
@@ -66,7 +65,6 @@ export function StakingSection() {
       await signAndSubmitTransaction(resortTx);
       console.log("✅ RESORT token set");
 
-      // Set TIME token
       const timeTx = {
         data: {
           function: `${MODULE_ADDRESS}::resort_staking::set_time_token`,
@@ -97,10 +95,7 @@ export function StakingSection() {
       const transaction = {
         data: {
           function: `${MODULE_ADDRESS}::resort_staking::stake_in_resort`,
-          functionArguments: [
-            selectedResort.toString(),
-            (parseFloat(stakeAmount) * 1_000_000).toString(), // Convert to smallest units
-          ],
+          functionArguments: [selectedResort.toString(), (parseFloat(stakeAmount) * 1_000_000).toString()],
         },
       };
 
@@ -108,7 +103,6 @@ export function StakingSection() {
       console.log("✅ Staked in resort:", response);
       alert(`Staked ${stakeAmount} RESORT tokens in resort ${selectedResort}!`);
 
-      // Reload staking info
       setTimeout(loadStakingInfo, 2000);
     } catch (error) {
       console.error("❌ Error staking:", error);
@@ -132,7 +126,6 @@ export function StakingSection() {
       console.log("✅ Rewards claimed:", response);
       alert("Rewards claimed successfully!");
 
-      // Reload staking info
       setTimeout(loadStakingInfo, 2000);
     } catch (error) {
       console.error("❌ Error claiming rewards:", error);
@@ -162,7 +155,6 @@ export function StakingSection() {
       console.log("✅ Unstaked successfully:", response);
       alert("Unstaked successfully! Your RESORT tokens and TIME rewards have been returned to your wallet.");
 
-      // Reload staking info
       setTimeout(loadStakingInfo, 2000);
     } catch (error) {
       console.error("❌ Error unstaking:", error);
@@ -173,10 +165,8 @@ export function StakingSection() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      {/* Staking Actions */}
+    <div className="grid grid-cols-1 gap-6 pb-32 text-white">
       <div className="space-y-6">
-        {/* Setup */}
         <Card>
           <CardHeader>
             <CardTitle>Setup Staking Contract</CardTitle>
@@ -189,7 +179,7 @@ export function StakingSection() {
                 value={resortTokenAddress}
                 onChange={(e) => setResortTokenAddress(e.target.value)}
                 placeholder="0x..."
-                className="font-mono text-sm"
+                className="font-mono text-sm bg-black text-white"
               />
             </div>
 
@@ -200,7 +190,7 @@ export function StakingSection() {
                 value={timeTokenAddress}
                 onChange={(e) => setTimeTokenAddress(e.target.value)}
                 placeholder="0x..."
-                className="font-mono text-sm"
+                className="font-mono text-sm bg-black text-white"
               />
             </div>
 
@@ -214,11 +204,10 @@ export function StakingSection() {
                 "Configure Token Addresses"
               )}
             </Button>
-            <p className="text-sm text-gray-600">💡 Sets the token addresses in the staking contract</p>
+            <p className="text-sm text-gray-400">💡 Sets the token addresses in the staking contract</p>
           </CardContent>
         </Card>
 
-        {/* Stake */}
         <Card>
           <CardHeader>
             <CardTitle>Stake RESORT Tokens</CardTitle>
@@ -229,7 +218,7 @@ export function StakingSection() {
               <select
                 value={selectedResort}
                 onChange={(e) => setSelectedResort(parseInt(e.target.value))}
-                className="w-full p-2 border border-gray-300 rounded-md"
+                className="w-full p-2 border border-gray-700 rounded-md bg-black text-white"
               >
                 {resorts.map((_, index) => (
                   <option key={index + 1} value={index + 1}>
@@ -248,10 +237,11 @@ export function StakingSection() {
                 onChange={(e) => setStakeAmount(e.target.value)}
                 placeholder="100"
                 min="1"
+                className="bg-black text-white"
               />
             </div>
 
-            <Button onClick={stakeInResort} disabled={loading === "stake"} className="w-full">
+            <Button onClick={stakeInResort} disabled={loading === "stake"} className="w-full" variant="outline">
               {loading === "stake" ? (
                 <>
                   <Spinner className="mr-2" />
@@ -265,9 +255,7 @@ export function StakingSection() {
         </Card>
       </div>
 
-      {/* Staking Info & Rewards */}
       <div className="space-y-6">
-        {/* Portfolio */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
@@ -279,49 +267,34 @@ export function StakingSection() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-4 bg-blue-50 rounded-lg">
-                <div className="text-2xl font-bold text-blue-600">{tokenBalances.resortBalance}</div>
-                <div className="text-sm text-gray-600">RESORT Balance</div>
+              <div className="text-center p-4 bg-blue-900 rounded-lg">
+                <div className="text-2xl font-bold text-blue-300">{tokenBalances.resortBalance}</div>
+                <div className="text-sm text-gray-400">RESORT Balance</div>
               </div>
 
-              <div className="text-center p-4 bg-green-50 rounded-lg">
-                <div className="text-2xl font-bold text-green-600">{tokenBalances.timeBalance.toFixed(4)}</div>
-                <div className="text-sm text-gray-600">TIME Balance</div>
+              <div className="text-center p-4 bg-green-900 rounded-lg">
+                <div className="text-2xl font-bold text-green-300">{tokenBalances.timeBalance.toFixed(4)}</div>
+                <div className="text-sm text-gray-400">TIME Balance</div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-3 bg-purple-50 rounded-lg">
-                <div className="text-xl font-bold text-purple-600">{stakingInfo.totalStaked}</div>
-                <div className="text-sm text-gray-600">RESORT Staked</div>
+              <div className="text-center p-3 bg-purple-900 rounded-lg">
+                <div className="text-xl font-bold text-purple-300">{stakingInfo.totalStaked}</div>
+                <div className="text-sm text-gray-400">RESORT Staked</div>
               </div>
 
-              <div className="text-center p-3 bg-orange-50 rounded-lg">
-                <div className="text-xl font-bold text-orange-600">{stakingInfo.pendingRewards.toFixed(4)}</div>
-                <div className="text-sm text-gray-600">TIME Pending</div>
+              <div className="text-center p-3 bg-orange-900 rounded-lg">
+                <div className="text-xl font-bold text-orange-300">{stakingInfo.pendingRewards.toFixed(4)}</div>
+                <div className="text-sm text-gray-400">TIME Pending</div>
               </div>
             </div>
 
             <div className="space-y-2">
-              {/* <Button
-                onClick={claimRewards}
-                disabled={loading === "claim" || stakingInfo.pendingRewards === 0}
-                className="w-full"
-              >
-                {loading === "claim" ? (
-                  <>
-                    <Spinner className="mr-2" />
-                    Claiming...
-                  </>
-                ) : (
-                  "Claim TIME Rewards"
-                )}
-              </Button> */}
-
               <Button
                 onClick={unstakeAll}
                 disabled={loading === "unstake" || stakingInfo.totalStaked === 0}
-                variant="default"
+                variant="outline"
                 className="w-full"
               >
                 {loading === "unstake" ? (
@@ -339,7 +312,6 @@ export function StakingSection() {
           </CardContent>
         </Card>
 
-        {/* Available Resorts */}
         <Card>
           <CardHeader>
             <CardTitle>Available Resorts</CardTitle>
@@ -354,8 +326,8 @@ export function StakingSection() {
                     key={index}
                     className={`border rounded-lg p-3 cursor-pointer transition-colors ${
                       selectedResort === index + 1
-                        ? "border-blue-500 bg-blue-50"
-                        : "border-gray-200 hover:border-gray-300"
+                        ? "border-blue-500 bg-blue-900"
+                        : "border-gray-700 hover:border-gray-600"
                     }`}
                     onClick={() => setSelectedResort(index + 1)}
                   >
@@ -364,7 +336,7 @@ export function StakingSection() {
                         <h4 className="font-medium">
                           #{index + 1} {resort.name}
                         </h4>
-                        <p className="text-sm text-gray-600">{resort.location}</p>
+                        <p className="text-sm text-gray-400">{resort.location}</p>
                       </div>
                       <div className="text-right text-sm">
                         <div>Min: {resort.minimumInvestment}</div>

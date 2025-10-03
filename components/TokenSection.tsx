@@ -107,14 +107,19 @@ export function TokenSection() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 gap-6">
       {/* Create Tokens */}
       <Card>
         <CardHeader>
           <CardTitle>Create Tokens</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Button onClick={createResortToken} disabled={loading === "create-resort"} className="w-full">
+          <Button
+            onClick={createResortToken}
+            disabled={loading === "create-resort"}
+            className="w-full"
+            variant="outline"
+          >
             {loading === "create-resort" ? (
               <>
                 <Spinner className="mr-2" />
@@ -152,10 +157,11 @@ export function TokenSection() {
               onChange={(e) => setMintAmount(e.target.value)}
               placeholder="100"
               min="1"
+              className="bg-black text-white"
             />
           </div>
 
-          <Button onClick={mintResortTokens} disabled={loading === "mint-resort"} className="w-full">
+          <Button onClick={mintResortTokens} disabled={loading === "mint-resort"} className="w-full" variant="outline">
             {loading === "mint-resort" ? (
               <>
                 <Spinner className="mr-2" />

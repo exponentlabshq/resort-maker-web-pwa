@@ -70,7 +70,7 @@ export function ResortSection() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 gap-6">
       {/* Create Resort Form */}
       <Card>
         <CardHeader>
@@ -83,6 +83,7 @@ export function ResortSection() {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="Luxury Beach Resort"
+              className="bg-black text-white"
             />
           </div>
 
@@ -92,6 +93,7 @@ export function ResortSection() {
               value={formData.location}
               onChange={(e) => setFormData({ ...formData, location: e.target.value })}
               placeholder="Maldives"
+              className="bg-black text-white"
             />
           </div>
 
@@ -101,6 +103,7 @@ export function ResortSection() {
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               placeholder="Resort description..."
+              className="bg-black text-white"
             />
           </div>
 
@@ -110,6 +113,7 @@ export function ResortSection() {
               value={formData.imageUri}
               onChange={(e) => setFormData({ ...formData, imageUri: e.target.value })}
               placeholder="https://example.com/image.jpg"
+              className="bg-black text-white"
             />
           </div>
 
@@ -121,6 +125,7 @@ export function ResortSection() {
                 value={formData.totalInvestment}
                 onChange={(e) => setFormData({ ...formData, totalInvestment: e.target.value })}
                 placeholder="1000"
+                className="bg-black text-white"
               />
             </div>
 
@@ -131,11 +136,12 @@ export function ResortSection() {
                 value={formData.minimumInvestment}
                 onChange={(e) => setFormData({ ...formData, minimumInvestment: e.target.value })}
                 placeholder="100"
+                className="bg-black text-white"
               />
             </div>
           </div>
 
-          <Button onClick={createResort} disabled={loading === "create-resort"} className="w-full">
+          <Button onClick={createResort} disabled={loading === "create-resort"} className="w-full" variant="outline">
             {loading === "create-resort" ? (
               <>
                 <Spinner className="mr-2" />
