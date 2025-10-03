@@ -5,7 +5,7 @@ import { aptosClient } from "@/utils/aptosClient";
 import { convertAmountFromOnChainToHumanReadable } from "@/utils/helpers";
 // Internal constants
 import { getUserMintBalance } from "@/view-functions/getUserMintBalance";
-import { FA_ADDRESS } from "@/constants";
+// import { FA_ADDRESS } from "@/constants";
 import { getMintEnabled } from "@/view-functions/getMintEnabled";
 
 export interface FungibleAsset {
@@ -37,7 +37,7 @@ interface MintData {
 /**
  * A react hook to get fungible asset data.
  */
-export function useGetAssetData(fa_address: string = FA_ADDRESS) {
+export function useGetAssetData(fa_address: string = "") {
   const { account } = useWallet();
 
   return useQuery({

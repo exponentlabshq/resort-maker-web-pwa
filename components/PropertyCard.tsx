@@ -3,11 +3,11 @@ import { ResortInfo } from "../view-functions/getResortInfo";
 
 interface PropertyCardProps {
   resort: ResortInfo;
-  resortId: number;
+  resortId?: number;
   onClick?: () => void;
 }
 
-function PropertyCard({ resort, resortId, onClick }: PropertyCardProps) {
+function PropertyCard({ resort, onClick }: PropertyCardProps) {
   const fundedPercent = (resort.currentInvestment / resort.totalInvestmentNeeded) * 100;
   const remainingPool = resort.totalInvestmentNeeded - resort.currentInvestment;
 

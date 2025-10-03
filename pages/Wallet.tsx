@@ -105,9 +105,9 @@ function Wallet() {
           </div>
 
           <div className="flex flex-col items-center animate-[slideUp_0.6s_ease-out]">
-            <p className="text-typography-500 text-sm mb-2">Total Staked Value</p>
+            <p className="text-typography-500 text-sm mb-2">RESORT Balance</p>
             <h2 className="text-typography-950 text-4xl font-clash mb-2">
-              <NumberTicker value={totalStakedValue} decimals={2} className="inline-block" />{" "}
+              <NumberTicker value={tokenBalances.resortBalance} decimals={0} className="inline-block" />{" "}
               <span className="text-primary-500">RESORT</span>
             </h2>
             {stakingInfo.pendingRewards > 0 && (
@@ -133,9 +133,9 @@ function Wallet() {
             {/* Token Balances Grid */}
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-primary-50 rounded-xl p-4 transition-all duration-300 hover:scale-105 hover:shadow-lg border border-primary-200/30">
-                <p className="text-typography-600 text-sm mb-1">RESORT Balance</p>
+                <p className="text-typography-600 text-sm mb-1">Total Staked Value</p>
                 <p className="text-primary-600 text-2xl font-bold">
-                  <NumberTicker value={tokenBalances.resortBalance} decimals={0} />
+                  <NumberTicker value={totalStakedValue} decimals={2} />
                 </p>
               </div>
               <div className="bg-success-50 rounded-xl p-4 transition-all duration-300 hover:scale-105 hover:shadow-lg border border-success-200/30">

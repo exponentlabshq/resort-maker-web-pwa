@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useWallet } from "@aptos-labs/wallet-adapter-react";
 import { SimpleWalletSelector } from "../components/SimpleWalletSelector";
-import { Wallet as WalletIcon, Shield, Coins, TrendingUp } from "lucide-react";
+import { Wallet as WalletIcon, Coins, TrendingUp } from "lucide-react";
 import { useEffect } from "react";
 
 function ConnectWallet() {

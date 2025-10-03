@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useWallet } from "@aptos-labs/wallet-adapter-react";
-import { getUserStakingInfo, StakingInfo } from "../view-functions/getStakingInfo";
-import { getUserTokenBalances, TokenBalances } from "../view-functions/getTokenBalances";
+import { getUserStakingInfo } from "../view-functions/getStakingInfo";
+import { getUserTokenBalances } from "../view-functions/getTokenBalances";
 
 export function useStaking() {
   const { account } = useWallet();

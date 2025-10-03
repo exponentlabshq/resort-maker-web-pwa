@@ -1,4 +1,3 @@
-import { aptosClient } from "@/utils/aptosClient";
 import { MODULE_ADDRESS, NETWORK } from "../constants";
 import { Aptos, AptosConfig, Network } from "@aptos-labs/ts-sdk";
 

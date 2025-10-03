@@ -18,7 +18,7 @@ function Properties() {
               <p className="text-typography-600">Invest in premium resort properties on Aptos</p>
             </div>
             <button
-              onClick={refetch}
+              onClick={() => refetch()}
               disabled={loading}
               className="p-2 rounded-lg bg-background-100 hover:bg-background-200 transition-all duration-300 border border-background-300 hover:scale-105 active:scale-95"
               aria-label="Refresh resorts"

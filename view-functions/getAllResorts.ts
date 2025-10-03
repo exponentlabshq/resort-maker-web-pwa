@@ -2,6 +2,8 @@ import { Aptos, AptosConfig, Network } from "@aptos-labs/ts-sdk";
 import { MODULE_ADDRESS, NETWORK } from "@/constants";
 import { getResortInfo, ResortInfo } from "./getResortInfo";
 
+export type { ResortInfo };
+
 const aptos = new Aptos(new AptosConfig({ network: NETWORK as Network }));
 
 export const getAllResorts = async (): Promise<ResortInfo[]> => {

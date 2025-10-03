@@ -65,7 +65,7 @@ function TabNavigation() {
               className="flex-1 flex flex-col items-center justify-center py-4 gap-1.5 transition-all duration-300 relative group"
             >
               {isActive && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary-500 rounded-full animate-[slideDown_0.3s_ease-out]" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary-500 rounded-full" />
               )}
               <Icon
                 className={`w-6 h-6 transition-all duration-300 ${

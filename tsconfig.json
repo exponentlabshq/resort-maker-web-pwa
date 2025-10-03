@@ -25,6 +25,7 @@
       "@/*": ["./*"]
     }
   },
-  "include": [".", "vite-env.d.ts"],
+  "include": ["./**/*", "vite-env.d.ts"],
+  "exclude": ["node_modules", "dist", "dev-dist", "vite.config.ts", "postcss.config.js", "tailwind.config.js"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

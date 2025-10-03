@@ -6,9 +6,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Spinner } from "./ui/spinner";
 import { MODULE_ADDRESS, RESORT_TOKEN_ADDRESS, TIME_TOKEN_ADDRESS } from "@/constants";
 import { getUserStakingInfo, StakingInfo } from "@/view-functions/getStakingInfo";
-import { getAllResorts, ResortInfo } from "@/view-functions/getAllResorts";
+import { getAllResorts } from "@/view-functions/getAllResorts";
 import { getUserTokenBalances, TokenBalances } from "@/view-functions/getTokenBalances";
 import toast from "react-hot-toast";
+import { ResortInfo } from "@/view-functions/getResortInfo";
 
 export function StakingSection() {
   const { account, signAndSubmitTransaction } = useWallet();
@@ -63,7 +64,7 @@ export function StakingSection() {
         },
       };
 
-      await signAndSubmitTransaction(resortTx);
+      await signAndSubmitTransaction(resortTx as any);
       console.log("✅ RESORT token set");
 
       const timeTx = {
@@ -73,7 +74,7 @@ export function StakingSection() {
         },
       };
 
-      await signAndSubmitTransaction(timeTx);
+      await signAndSubmitTransaction(timeTx as any);
       console.log("✅ TIME token set");
 
       toast.success("Tokens configured successfully!");
@@ -100,7 +101,7 @@ export function StakingSection() {
         },
       };
 
-      const response = await signAndSubmitTransaction(transaction);
+      const response = await signAndSubmitTransaction(transaction as any);
       console.log("✅ Staked in resort:", response);
       toast.success(`Staked ${stakeAmount} RESORT tokens in resort ${selectedResort}!`);
 
@@ -108,29 +109,6 @@ export function StakingSection() {
     } catch (error) {
       console.error("❌ Error staking:", error);
       alert("Error staking: " + (error as Error).message);
-    } finally {
-      setLoading(null);
-    }
-  };
-
-  const claimRewards = async () => {
-    setLoading("claim");
-    try {
-      const transaction = {
-        data: {
-          function: `${MODULE_ADDRESS}::resort_staking::claim_rewards`,
-          functionArguments: [],
-        },
-      };
-
-      const response = await signAndSubmitTransaction(transaction);
-      console.log("✅ Rewards claimed:", response);
-      toast.success("Rewards claimed successfully!");
-
-      setTimeout(loadStakingInfo, 2000);
-    } catch (error) {
-      console.error("❌ Error claiming rewards:", error);
-      alert("Error claiming rewards: " + (error as Error).message);
     } finally {
       setLoading(null);
     }
@@ -152,7 +130,7 @@ export function StakingSection() {
         },
       };
 
-      const response = await signAndSubmitTransaction(transaction);
+      const response = await signAndSubmitTransaction(transaction as any);
       console.log("✅ Unstaked successfully:", response);
       toast.success("Unstaked successfully! Your RESORT tokens and TIME rewards have been returned to your wallet.");
 

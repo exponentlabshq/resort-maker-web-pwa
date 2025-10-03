@@ -32,7 +32,7 @@ export function TokenSection() {
         },
       };
 
-      const response = await signAndSubmitTransaction(transaction);
+      const response = await signAndSubmitTransaction(transaction as any);
       console.log("✅ RESORT token created:", response);
       toast.success("RESORT token created successfully! Check console for details.");
     } catch (error) {
@@ -63,7 +63,7 @@ export function TokenSection() {
         },
       };
 
-      const response = await signAndSubmitTransaction(transaction);
+      const response = await signAndSubmitTransaction(transaction as any);
       console.log("✅ TIME token created:", response);
       toast.success("TIME token created successfully! Check console for details.");
     } catch (error) {
@@ -96,7 +96,7 @@ export function TokenSection() {
         },
       };
 
-      const response = await signAndSubmitTransaction(transaction);
+      const response = await signAndSubmitTransaction(transaction as any);
       console.log("✅ RESORT tokens minted:", response);
       toast.success(`${mintAmount} RESORT tokens minted successfully!`);
     } catch (error) {

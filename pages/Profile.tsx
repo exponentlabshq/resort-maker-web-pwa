@@ -8,8 +8,7 @@ import { useState } from "react";
 function Profile() {
   const { connected, account } = useWallet();
   const { investedResorts, loading: resortsLoading, refetch: refetchResorts } = useUserInvestedResorts();
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { stakingInfo, tokenBalances, loading: stakingLoading, refetch: refetchStaking } = useStaking();
+  const { loading: stakingLoading, refetch: refetchStaking } = useStaking();
   const [copiedAddress, setCopiedAddress] = useState(false);
 
   function handleCopyAddress() {
