@@ -9,6 +9,7 @@ import { SimpleWalletSelector } from "../components/SimpleWalletSelector";
 import { stakeInResort } from "../entry-functions/stake_in_resort";
 import { unstakeFromResort } from "../entry-functions/unstake";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import toast from "react-hot-toast";
 
 function PropertyDetail() {
@@ -121,8 +122,61 @@ function PropertyDetail() {
 
   if (loading) {
     return (
-      <div className="flex-1 bg-background-0 flex items-center justify-center">
-        <RefreshCw className="w-12 h-12 text-primary-500 animate-spin" />
+      <div className="flex-1 bg-background-0 overflow-y-auto pb-24">
+        <div className="max-w-4xl mx-auto">
+          {/* Header Skeleton */}
+          <div className="px-6 pt-16 pb-8">
+            <div className="flex justify-between items-center mb-8">
+              <div className="flex items-center gap-3">
+                <Skeleton className="w-10 h-10 rounded-full" />
+                <Skeleton className="w-64 h-12" />
+              </div>
+              <Skeleton className="w-10 h-10 rounded-lg" />
+            </div>
+          </div>
+
+          {/* Image Skeleton */}
+          <div className="px-6 mb-6">
+            <Skeleton className="w-full h-72 rounded-2xl" />
+          </div>
+
+          {/* Property Info Skeleton */}
+          <div className="px-6 mb-6">
+            <Skeleton className="w-3/4 h-12 mb-2" />
+            <Skeleton className="w-48 h-5 mb-4" />
+
+            {/* Status Badges */}
+            <div className="mb-6 flex items-center gap-2">
+              <Skeleton className="w-20 h-7 rounded-full" />
+            </div>
+
+            <Skeleton className="w-full h-20 mb-6" />
+
+            {/* Pool Allocation Skeleton */}
+            <div className="mb-6">
+              <div className="flex justify-between mb-2">
+                <Skeleton className="w-32 h-4" />
+                <Skeleton className="w-12 h-4" />
+              </div>
+              <Skeleton className="w-full h-3 rounded-full" />
+              <div className="flex justify-between mt-2">
+                <Skeleton className="w-32 h-3" />
+                <Skeleton className="w-32 h-3" />
+              </div>
+            </div>
+
+            {/* Stats Grid Skeleton */}
+            <div className="grid grid-cols-2 gap-4 mb-6">
+              <Skeleton className="h-24 rounded-xl" />
+              <Skeleton className="h-24 rounded-xl" />
+              <Skeleton className="h-24 rounded-xl" />
+              <Skeleton className="h-24 rounded-xl" />
+            </div>
+
+            {/* Staking Section Skeleton */}
+            <Skeleton className="h-96 rounded-2xl" />
+          </div>
+        </div>
       </div>
     );
   }

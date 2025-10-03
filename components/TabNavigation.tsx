@@ -68,14 +68,16 @@ function TabNavigation() {
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-primary-500 rounded-full animate-[slideDown_0.3s_ease-out]" />
               )}
               <Icon
-                className={`w-6 h-6 text-background-900 transition-all duration-300 ${
-                  isActive ? "scale-110" : "opacity-55 group-hover:opacity-70 group-hover:scale-105"
+                className={`w-6 h-6 transition-all duration-300 ${
+                  isActive
+                    ? "text-primary-600 scale-110"
+                    : "text-primary-400 opacity-55 group-hover:opacity-90 group-hover:scale-105"
                 }`}
                 strokeWidth={isActive ? 2.5 : 2}
               />
               <span
-                className={`text-xs leading-4 text-typography-900 tracking-wider transition-all duration-300 ${
-                  isActive ? "font-semibold" : "opacity-55 group-hover:opacity-70"
+                className={`text-xs leading-4 tracking-wider transition-all duration-300 ${
+                  isActive ? "text-primary-600 font-semibold" : "text-primary-500 opacity-55 group-hover:opacity-90"
                 }`}
               >
                 {route.label}
