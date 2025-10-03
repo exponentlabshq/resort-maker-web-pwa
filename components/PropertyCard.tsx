@@ -1,5 +1,5 @@
 import { MapPin, TrendingUp, Coins } from "lucide-react";
-import { ResortInfo } from "../view-functions/getAllResorts";
+import { ResortInfo } from "../view-functions/getResortInfo";
 
 interface PropertyCardProps {
   resort: ResortInfo;

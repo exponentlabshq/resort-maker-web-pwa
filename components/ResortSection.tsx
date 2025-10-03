@@ -5,7 +5,8 @@ import { Input } from "./ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Spinner } from "./ui/spinner";
 import { MODULE_ADDRESS } from "@/constants";
-import { getAllResorts, ResortInfo } from "@/view-functions/getAllResorts";
+import { getAllResorts } from "@/view-functions/getAllResorts";
+import { ResortInfo } from "@/view-functions/getResortInfo";
 
 export function ResortSection() {
   const { signAndSubmitTransaction } = useWallet();
@@ -55,6 +56,7 @@ export function ResortSection() {
         },
       };
 
+      // @ts-ignore
       const response = await signAndSubmitTransaction(transaction);
       console.log("✅ Resort created:", response);
       alert("Resort created successfully!");
