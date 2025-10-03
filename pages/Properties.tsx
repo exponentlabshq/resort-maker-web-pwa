@@ -9,7 +9,7 @@ function Properties() {
   const { resorts, loading, error, refetch } = useResorts();
 
   return (
-    <div className="flex-1 bg-background-0 overflow-y-auto">
+    <div className="flex-1 bg-background-0 overflow-y-auto mb-32">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="px-5 pt-12 pb-6">

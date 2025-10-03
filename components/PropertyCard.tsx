@@ -38,7 +38,8 @@ function PropertyCard({ resort, resortId, onClick }: PropertyCardProps) {
         <div className="flex flex-col gap-1">
           <h3 className="text-typography-950 text-xl font-clash font-semibold">{resort.name}</h3>
           <p className="text-primary-500 text-2xl font-clash font-semibold">
-            {resort.totalInvestmentNeeded.toLocaleString()} RESORT
+            {resort.totalInvestmentNeeded.toLocaleString()} RESORT{" "}
+            <p className="text-xs text-typography-600">MKT CAP</p>
           </p>
         </div>
 

@@ -212,19 +212,6 @@ function Grow() {
           </div>
         </div>
       </div>
-
-      {/* Bottom Button - Fixed */}
-      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-background-0 via-background-0 to-transparent px-6 pb-24 pt-6">
-        <div className="max-w-xl mx-auto">
-          <button
-            onClick={() => navigate("/properties")}
-            className="w-full bg-primary-500 hover:bg-primary-600 transition-all duration-300 rounded-xl h-14 flex items-center justify-center gap-2 shadow-xl hover:shadow-2xl hover:scale-[1.02]"
-          >
-            <Plus className="text-white h-5 w-5" />
-            <span className="text-white font-bold text-base">Stake in Properties</span>
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
