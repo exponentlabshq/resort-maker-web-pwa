@@ -11,7 +11,17 @@ import { TooltipProvider } from "@/components/ui/tooltip.tsx";
 import { WalletProvider } from "@/components/WalletProvider.tsx";
 import { WrongNetworkAlert } from "@/components/WrongNetworkAlert";
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 5 * 60 * 1000, // Data stays fresh for 5 minutes
+      gcTime: 10 * 60 * 1000, // Cache persists for 10 minutes
+      refetchOnWindowFocus: false, // Don't refetch on tab switch
+      refetchOnMount: false, // Don't refetch on component mount if data exists
+      retry: 1, // Only retry failed requests once
+    },
+  },
+});
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

@@ -2,6 +2,7 @@ import { Copy, Gift, Wallet as WalletIcon, RefreshCw, LogOut } from "lucide-reac
 import { useStaking } from "../hooks/useStaking";
 import { useNavigate } from "react-router-dom";
 import { useWallet } from "@aptos-labs/wallet-adapter-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { SimpleWalletSelector } from "../components/SimpleWalletSelector";
 import { claimRewards } from "../entry-functions/claim_rewards";
 import { unstakeAll } from "../entry-functions/unstake";
@@ -9,7 +10,8 @@ import { useState } from "react";
 
 function Wallet() {
   const navigate = useNavigate();
-  const { connected, account, signAndSubmitTransaction } = useWallet();
+  const queryClient = useQueryClient();
+  const { connected, account, signAndSubmitTransaction, disconnect } = useWallet();
   const { stakingInfo, tokenBalances, loading, refetch } = useStaking();
   const [claiming, setClaiming] = useState(false);
   const [unstaking, setUnstaking] = useState(false);
@@ -28,7 +30,9 @@ function Wallet() {
     try {
       await signAndSubmitTransaction(claimRewards());
       alert("Rewards claimed successfully!");
-      setTimeout(refetch, 2000);
+      // Invalidate all related queries to refetch fresh data
+      await queryClient.invalidateQueries({ queryKey: ["staking"] });
+      await queryClient.invalidateQueries({ queryKey: ["userStakedResorts"] });
     } catch (error) {
       console.error("Error claiming rewards:", error);
       alert("Error claiming rewards: " + (error as Error).message);
@@ -50,7 +54,10 @@ function Wallet() {
     try {
       await signAndSubmitTransaction(unstakeAll());
       alert("Unstaked successfully! Your RESORT tokens and TIME rewards have been returned to your wallet.");
-      setTimeout(refetch, 2000);
+      // Invalidate all related queries to refetch fresh data
+      await queryClient.invalidateQueries({ queryKey: ["staking"] });
+      await queryClient.invalidateQueries({ queryKey: ["userStakedResorts"] });
+      await queryClient.invalidateQueries({ queryKey: ["userInvestedResorts"] });
     } catch (error) {
       console.error("Error unstaking:", error);
       alert("Error unstaking: " + (error as Error).message);
@@ -83,9 +90,9 @@ function Wallet() {
         {/* Header */}
         <div className="px-6 pt-16 pb-8">
           <div className="flex justify-between items-center mb-8">
-            <h1 className="font-clash text-typography-950 text-2xl">Resort Maker</h1>
+            <h1 className="text-[rgb(187,218,80)] text-5xl tracking-wide font-clash font-bold">Wallet</h1>
             <button
-              onClick={refetch}
+              onClick={() => refetch()}
               disabled={loading}
               className="p-2 rounded-lg bg-background-100 hover:bg-background-200 transition-colors border border-background-300"
             >
@@ -198,6 +205,19 @@ function Wallet() {
               </div>
             </button>
           )}
+
+          <button
+            onClick={() => {
+              disconnect();
+              navigate("/onboarding");
+            }}
+            className="w-full bg-background-200 rounded-2xl h-14 hover:bg-background-300 transition-colors border border-background-300"
+          >
+            <div className="flex items-center justify-center gap-2">
+              <LogOut className="text-typography-900" size={20} />
+              <span className="text-typography-900 font-semibold text-base">Disconnect Wallet</span>
+            </div>
+          </button>
         </div>
       </div>
     </div>

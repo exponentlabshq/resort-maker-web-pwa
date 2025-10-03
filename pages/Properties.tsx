@@ -1,5 +1,4 @@
 import PropertyCard from "../components/PropertyCard";
-import ThemeToggle from "../components/ThemeToggle";
 import { useResorts } from "../hooks/useResorts";
 import { useNavigate } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
@@ -15,7 +14,7 @@ function Properties() {
         <div className="px-5 pt-12 pb-6">
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h1 className="text-typography-950 text-3xl font-clash font-semibold mb-2">Available Properties</h1>
+              <h1 className="text-[rgb(187,218,80)] text-5xl tracking-wide font-clash font-bold mb-2">Resort Maker</h1>
               <p className="text-typography-600">Invest in premium resort properties on Aptos</p>
             </div>
             <div className="flex gap-2">

@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { MapPin, ArrowLeft, RefreshCw } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { getResortInfo, ResortInfo } from "../view-functions/getResortInfo";
 import { getUserStakeInResort } from "../view-functions/getUserStakedResorts";
 import { useWallet } from "@aptos-labs/wallet-adapter-react";
@@ -12,6 +13,7 @@ import { Input } from "@/components/ui/input";
 function PropertyDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { connected, account, signAndSubmitTransaction } = useWallet();
   const [resort, setResort] = useState<ResortInfo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -65,7 +67,12 @@ function PropertyDetail() {
     try {
       await signAndSubmitTransaction(stakeInResort({ resortId, amount }));
       alert(`Successfully staked ${amount} RESORT tokens in ${resort?.name}!`);
-      setTimeout(loadResort, 2000);
+      // Invalidate all related queries to refetch fresh data
+      await queryClient.invalidateQueries({ queryKey: ["staking"] });
+      await queryClient.invalidateQueries({ queryKey: ["userStakedResorts"] });
+      await queryClient.invalidateQueries({ queryKey: ["userInvestedResorts"] });
+      await queryClient.invalidateQueries({ queryKey: ["resorts"] });
+      await loadResort();
       setStakeAmount("");
     } catch (error) {
       console.error("Error staking:", error);
@@ -96,7 +103,12 @@ function PropertyDetail() {
     try {
       await signAndSubmitTransaction(unstakeFromResort({ resortId, amount }));
       alert(`Successfully unstaked ${amount} RESORT tokens! Your tokens have been returned to your wallet.`);
-      setTimeout(loadResort, 2000);
+      // Invalidate all related queries to refetch fresh data
+      await queryClient.invalidateQueries({ queryKey: ["staking"] });
+      await queryClient.invalidateQueries({ queryKey: ["userStakedResorts"] });
+      await queryClient.invalidateQueries({ queryKey: ["userInvestedResorts"] });
+      await queryClient.invalidateQueries({ queryKey: ["resorts"] });
+      await loadResort();
       setUnstakeAmount("");
     } catch (error) {
       console.error("Error unstaking:", error);
@@ -158,7 +170,7 @@ function PropertyDetail() {
 
         {/* Property Info */}
         <div className="px-5 mb-6">
-          <h2 className="text-typography-950 text-3xl font-clash font-semibold mb-2">{resort.name}</h2>
+          <h2 className="text-[rgb(187,218,80)] text-5xl tracking-wide font-clash font-bold mb-2">{resort.name}</h2>
           <div className="flex items-center gap-1 mb-4">
             <MapPin className="text-typography-600" size={16} />
             <span className="text-typography-600">{resort.location}</span>

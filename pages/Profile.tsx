@@ -48,7 +48,7 @@ function Profile() {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="px-5 pt-12 pb-6 flex justify-between items-center">
-          <h1 className="text-typography-950 text-2xl font-clash font-semibold">Profile</h1>
+          <h1 className="text-[rgb(187,218,80)] text-5xl tracking-wide font-clash font-bold">Profile</h1>
           <button
             onClick={refetch}
             disabled={loading}

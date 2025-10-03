@@ -75,7 +75,7 @@ export function WalletSelector() {
   ) : (
     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
       <DialogTrigger asChild>
-        <Button>Connect a Wallet</Button>
+        <Button>Connect Wallet</Button>
       </DialogTrigger>
       <ConnectWalletDialog close={closeDialog} />
     </Dialog>
@@ -88,12 +88,15 @@ interface ConnectWalletDialogProps {
 
 function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
   const { wallets = [], notDetectedWallets = [] } = useWallet();
-  
+
   const location = useLocation();
-  
+
   const isPublicMintPage = location.pathname !== "/create-asset" && location.pathname !== "/my-assets";
-  
-  const { aptosConnectWallets, availableWallets, installableWallets } = groupAndSortWallets([...wallets, ...notDetectedWallets]);
+
+  const { aptosConnectWallets, availableWallets, installableWallets } = groupAndSortWallets([
+    ...wallets,
+    ...notDetectedWallets,
+  ]);
 
   const hasAptosConnectWallets = !!aptosConnectWallets.length;
 
@@ -139,7 +142,7 @@ function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
         ) : (
           <DialogHeader className="flex flex-col items-center">
             <DialogTitle className="flex flex-col text-center leading-snug">
-              <span>Connect a Wallet</span>
+              <span>Connect Wallet</span>
             </DialogTitle>
           </DialogHeader>
         )}
