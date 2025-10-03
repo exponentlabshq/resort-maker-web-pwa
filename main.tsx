@@ -3,6 +3,7 @@ import "./index.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { Toaster as HotToaster } from "react-hot-toast";
 
 import App from "@/App.tsx";
 // Internal components
@@ -31,6 +32,29 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <App />
           <WrongNetworkAlert />
           <Toaster />
+          <HotToaster
+            position="top-center"
+            toastOptions={{
+              duration: 3000,
+              style: {
+                background: "rgb(6, 10, 14)",
+                color: "rgb(245, 245, 245)",
+                border: "1px solid rgb(12, 19, 29)",
+              },
+              success: {
+                iconTheme: {
+                  primary: "rgb(34, 197, 94)",
+                  secondary: "white",
+                },
+              },
+              error: {
+                iconTheme: {
+                  primary: "rgb(239, 68, 68)",
+                  secondary: "white",
+                },
+              },
+            }}
+          />
         </TooltipProvider>
       </QueryClientProvider>
     </WalletProvider>

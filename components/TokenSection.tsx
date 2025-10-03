@@ -5,6 +5,7 @@ import { Input } from "./ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Spinner } from "./ui/spinner";
 import { MODULE_ADDRESS } from "@/constants";
+import toast from "react-hot-toast";
 
 export function TokenSection() {
   const { signAndSubmitTransaction } = useWallet();
@@ -33,7 +34,7 @@ export function TokenSection() {
 
       const response = await signAndSubmitTransaction(transaction);
       console.log("✅ RESORT token created:", response);
-      alert("RESORT token created successfully! Check console for details.");
+      toast.success("RESORT token created successfully! Check console for details.");
     } catch (error) {
       console.error("❌ Error creating RESORT token:", error);
       alert("Error creating RESORT token: " + (error as Error).message);
@@ -64,7 +65,7 @@ export function TokenSection() {
 
       const response = await signAndSubmitTransaction(transaction);
       console.log("✅ TIME token created:", response);
-      alert("TIME token created successfully! Check console for details.");
+      toast.success("TIME token created successfully! Check console for details.");
     } catch (error) {
       console.error("❌ Error creating TIME token:", error);
       alert("Error creating TIME token: " + (error as Error).message);
@@ -97,7 +98,7 @@ export function TokenSection() {
 
       const response = await signAndSubmitTransaction(transaction);
       console.log("✅ RESORT tokens minted:", response);
-      alert(`${mintAmount} RESORT tokens minted successfully!`);
+      toast.success(`${mintAmount} RESORT tokens minted successfully!`);
     } catch (error) {
       console.error("❌ Error minting RESORT tokens:", error);
       alert("Error minting RESORT tokens: " + (error as Error).message);

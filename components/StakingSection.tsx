@@ -8,6 +8,7 @@ import { MODULE_ADDRESS, RESORT_TOKEN_ADDRESS, TIME_TOKEN_ADDRESS } from "@/cons
 import { getUserStakingInfo, StakingInfo } from "@/view-functions/getStakingInfo";
 import { getAllResorts, ResortInfo } from "@/view-functions/getAllResorts";
 import { getUserTokenBalances, TokenBalances } from "@/view-functions/getTokenBalances";
+import toast from "react-hot-toast";
 
 export function StakingSection() {
   const { account, signAndSubmitTransaction } = useWallet();
@@ -75,7 +76,7 @@ export function StakingSection() {
       await signAndSubmitTransaction(timeTx);
       console.log("✅ TIME token set");
 
-      alert("Tokens configured successfully!");
+      toast.success("Tokens configured successfully!");
     } catch (error) {
       console.error("❌ Error setting up tokens:", error);
       alert("Error setting up tokens: " + (error as Error).message);
@@ -101,7 +102,7 @@ export function StakingSection() {
 
       const response = await signAndSubmitTransaction(transaction);
       console.log("✅ Staked in resort:", response);
-      alert(`Staked ${stakeAmount} RESORT tokens in resort ${selectedResort}!`);
+      toast.success(`Staked ${stakeAmount} RESORT tokens in resort ${selectedResort}!`);
 
       setTimeout(loadStakingInfo, 2000);
     } catch (error) {
@@ -124,7 +125,7 @@ export function StakingSection() {
 
       const response = await signAndSubmitTransaction(transaction);
       console.log("✅ Rewards claimed:", response);
-      alert("Rewards claimed successfully!");
+      toast.success("Rewards claimed successfully!");
 
       setTimeout(loadStakingInfo, 2000);
     } catch (error) {
@@ -153,7 +154,7 @@ export function StakingSection() {
 
       const response = await signAndSubmitTransaction(transaction);
       console.log("✅ Unstaked successfully:", response);
-      alert("Unstaked successfully! Your RESORT tokens and TIME rewards have been returned to your wallet.");
+      toast.success("Unstaked successfully! Your RESORT tokens and TIME rewards have been returned to your wallet.");
 
       setTimeout(loadStakingInfo, 2000);
     } catch (error) {

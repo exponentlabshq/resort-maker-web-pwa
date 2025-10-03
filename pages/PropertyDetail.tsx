@@ -9,6 +9,7 @@ import { SimpleWalletSelector } from "../components/SimpleWalletSelector";
 import { stakeInResort } from "../entry-functions/stake_in_resort";
 import { unstakeFromResort } from "../entry-functions/unstake";
 import { Input } from "@/components/ui/input";
+import toast from "react-hot-toast";
 
 function PropertyDetail() {
   const { id } = useParams<{ id: string }>();
@@ -66,7 +67,7 @@ function PropertyDetail() {
     setStaking(true);
     try {
       await signAndSubmitTransaction(stakeInResort({ resortId, amount }));
-      alert(`Successfully staked ${amount} RESORT tokens in ${resort?.name}!`);
+      toast.success(`Successfully staked ${amount} RESORT tokens in ${resort?.name}!`);
       // Invalidate all related queries to refetch fresh data
       await queryClient.invalidateQueries({ queryKey: ["staking"] });
       await queryClient.invalidateQueries({ queryKey: ["userStakedResorts"] });
@@ -102,7 +103,7 @@ function PropertyDetail() {
     setUnstaking(true);
     try {
       await signAndSubmitTransaction(unstakeFromResort({ resortId, amount }));
-      alert(`Successfully unstaked ${amount} RESORT tokens! Your tokens have been returned to your wallet.`);
+      toast.success(`Successfully unstaked ${amount} RESORT tokens! Your tokens have been returned to your wallet.`);
       // Invalidate all related queries to refetch fresh data
       await queryClient.invalidateQueries({ queryKey: ["staking"] });
       await queryClient.invalidateQueries({ queryKey: ["userStakedResorts"] });

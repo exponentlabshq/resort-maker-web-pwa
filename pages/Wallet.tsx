@@ -8,6 +8,7 @@ import { claimRewards } from "../entry-functions/claim_rewards";
 import { unstakeAll } from "../entry-functions/unstake";
 import { useState } from "react";
 import { NumberTicker } from "../components/ui/number-ticker";
+import toast from "react-hot-toast";
 
 function Wallet() {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ function Wallet() {
   function copyWalletAddress() {
     if (account?.address) {
       navigator.clipboard.writeText(account.address.toString());
-      alert("Address copied to clipboard!");
+      toast.success("Address copied to clipboard!");
     }
   }
 
@@ -30,7 +31,7 @@ function Wallet() {
     setClaiming(true);
     try {
       await signAndSubmitTransaction(claimRewards());
-      alert("Rewards claimed successfully!");
+      toast.success("Rewards claimed successfully!");
       // Invalidate all related queries to refetch fresh data
       await queryClient.invalidateQueries({ queryKey: ["staking"] });
       await queryClient.invalidateQueries({ queryKey: ["userStakedResorts"] });
@@ -54,7 +55,7 @@ function Wallet() {
     setUnstaking(true);
     try {
       await signAndSubmitTransaction(unstakeAll());
-      alert("Unstaked successfully! Your RESORT tokens and TIME rewards have been returned to your wallet.");
+      toast.success("Unstaked successfully! Your RESORT tokens and TIME rewards have been returned to your wallet.");
       // Invalidate all related queries to refetch fresh data
       await queryClient.invalidateQueries({ queryKey: ["staking"] });
       await queryClient.invalidateQueries({ queryKey: ["userStakedResorts"] });

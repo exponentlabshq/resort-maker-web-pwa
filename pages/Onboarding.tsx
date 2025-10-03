@@ -66,7 +66,10 @@ function Onboarding() {
   }
 
   return (
-    <div className="fixed inset-0 bg-background-0 overflow-hidden touch-none" style={{ height: "100dvh" }}>
+    <div
+      className="fixed inset-0 bg-background-0 overflow-hidden touch-none max-w-lg mx-auto"
+      style={{ height: "100dvh" }}
+    >
       {/* Slides Container with bottom padding for controls */}
       <div
         className="absolute inset-0 pb-24"
@@ -122,7 +125,7 @@ function Onboarding() {
       </div>
 
       {/* Bottom Section - Fixed at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 flex justify-between items-center w-full p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-background-0 z-20">
+      <div className="absolute bottom-0 left-0 right-0 flex justify-between items-center max-w-lg mx-auto p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-background-0 z-20">
         <div className="flex-1 flex items-center gap-2">
           {slides.map((_, index) => (
             <button
